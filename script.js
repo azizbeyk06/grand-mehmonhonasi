@@ -174,6 +174,36 @@ form.addEventListener("submit", function (event) {
 
 
     calculateTotal();
+    // BRON MA'LUMOTLARINI SAQLASH
+const startDate = getDateWithoutTimezone(checkin.value);
+const endDate = getDateWithoutTimezone(checkout.value);
+
+const nights = Math.round(
+    (endDate - startDate) / (1000 * 60 * 60 * 24)
+);
+
+const total = roomPrices[room.value] * nights * guestNumber;
+
+const booking = {
+    name: name,
+    phone: phone,
+    room: room.value,
+    checkin: checkin.value,
+    checkout: checkout.value,
+    guests: guestNumber,
+    total: total
+};
+
+const bookings = JSON.parse(
+    localStorage.getItem("grandHotelBookings") || "[]"
+);
+
+bookings.push(booking);
+
+localStorage.setItem(
+    "grandHotelBookings",
+    JSON.stringify(bookings)
+);
 
 
     message.style.color = "#246b45";
