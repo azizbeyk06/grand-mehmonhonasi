@@ -216,3 +216,65 @@ localStorage.setItem(
 
 // Sayt ochilganda hisoblash
 calculateTotal();
+// BRONLARNI SAYTDA KO'RSATISH
+function renderBookings() {
+    const bookingsList = document.getElementById("bookingsList");
+
+    const bookings = JSON.parse(
+        localStorage.getItem("grandHotelBookings") || "[]"
+    );
+
+    bookingsList.innerHTML = "";
+
+    if (bookings.length === 0) {
+        bookingsList.textContent = "Hozircha bronlar mavjud emas.";
+        return;
+    }
+
+    bookings.forEach(function (booking, index) {
+        const card = document.createElement("div");
+        card.className = "card shadow-sm p-3 mb-3";
+
+        const title = document.createElement("h5");
+        title.textContent = booking.name;
+
+        const details = document.createElement("p");
+        details.textContent =
+            "Telefon: " + booking.phone +
+            " | Xona: " + booking.room +
+            " | Kelish: " + booking.checkin +
+            " | Ketish: " + booking.checkout +
+            " | Mehmonlar: " + booking.guests +
+            " | Jami: " + Number(booking.total).toLocaleString("uz-UZ") +
+            " so'm";
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Bronni o'chirish";
+        deleteButton.className = "btn btn-danger btn-sm";
+
+        deleteButton.addEventListener("click", function () {
+            const updatedBookings = JSON.parse(
+                localStorage.getItem("grandHotelBookings") || "[]"
+            );
+
+            updatedBookings.splice(index, 1);
+
+            localStorage.setItem(
+                "grandHotelBookings",
+                JSON.stringify(updatedBookings)
+            );
+
+            renderBookings();
+        });
+
+        card.appendChild(title);
+        card.appendChild(details);
+        card.appendChild(deleteButton);
+
+        bookingsList.appendChild(card);
+    });
+}
+
+
+// SAYT OCHILGANDA BRONLARNI CHIQARISH
+renderBookings();
