@@ -159,7 +159,7 @@ if (!phonePattern.test(cleanPhone)) {
         "Telefon raqamini to'g'ri kiriting. Masalan: +998901234567";
 
     return;
-}
+
     }
 
 
