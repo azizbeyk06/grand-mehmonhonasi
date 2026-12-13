@@ -80,7 +80,8 @@ function calculateTotal() {
 
 
     // Umumiy summa
-    const total = pricePerNight * nights;
+    const guestCount = Number(guests.value);
+const total = pricePerNight * nights * guestCount;
 
 
     // Ekranga chiqarish
