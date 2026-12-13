@@ -204,6 +204,7 @@ localStorage.setItem(
     "grandHotelBookings",
     JSON.stringify(bookings)
 );
+    renderBookings();
 
 
     message.style.color = "#246b45";
