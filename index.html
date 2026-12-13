@@ -345,21 +345,21 @@
 
               <div class="col-12 col-md-6">
                 <label class="form-label">Ism va familiya</label>
-                <input type="text" name="name"
-                  class="form-control"
-                  placeholder="Ismingizni kiriting" required>
+                <input type="text" id="name" name="name"
+                 class="form-control"
+                 placeholder="Ismingizni kiriting" required>
               </div>
 
               <div class="col-12 col-md-6">
                 <label class="form-label">Telefon raqam</label>
-                <input type="tel" name="phone"
+                <input type="tel" id="phone" name="phone"
                   class="form-control"
                   placeholder="+998 XX XXX XX XX" required>
               </div>
 
               <div class="col-12">
                 <label class="form-label">Xona turi</label>
-                <select name="room" class="form-select" required>
+                <select id="room" name="room" class="form-select" required>
                   <option value="">Xonani tanlang</option>
                   <option value="standard">Standart — 350 000 so‘m</option>
                   <option value="deluxe">Deluxe — 550 000 so‘m</option>
@@ -369,19 +369,19 @@
 
               <div class="col-12 col-md-6">
                 <label class="form-label">Kelish sanasi</label>
-                <input type="date" name="checkin"
-                  class="form-control" required>
+                <input type="date" id="checkin" name="checkin"
+                class="form-control" required>
               </div>
 
               <div class="col-12 col-md-6">
                 <label class="form-label">Ketish sanasi</label>
-                <input type="date" name="checkout"
-                  class="form-control" required>
+                <input type="date" id="checkout" name="checkout"
+                 class="form-control" required>
               </div>
 
               <div class="col-12">
                 <label class="form-label">Mehmonlar soni</label>
-                <select name="guests" class="form-select" required>
+                <select id="guests" name="guests" class="form-select" required>
                   <option value="">Mehmonlar sonini tanlang</option>
                   <option value="1">1 kishi</option>
                   <option value="2">2 kishi</option>
@@ -404,8 +404,13 @@
               </div>
 
               <div class="col-12">
-                <p id="formMessage" class="text-center mb-0"
-                  role="status" aria-live="polite"></p>
+                <div class="col-12">
+                    <div class="alert alert-info text-center">
+                        <h5 id="totalPrice">
+                            Umumiy summa: 0 so‘m
+                       </h5>
+                </div>
+            </div>
               </div>
 
             </div>
