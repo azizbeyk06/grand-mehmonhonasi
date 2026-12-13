@@ -142,10 +142,24 @@ form.addEventListener("submit", function (event) {
 
 
     if (!name || !phone) {
-        message.textContent =
-            "Iltimos, ism va telefon raqamini kiriting.";
+    message.style.color = "red";
+    message.textContent =
+        "Iltimos, ism va telefon raqamini kiriting.";
 
-        return;
+    return;
+}
+
+// TELEFON RAQAMINI TEKSHIRISH
+const phonePattern = /^\+?998\d{9}$/;
+const cleanPhone = phone.replace(/[\s()-]/g, "");
+
+if (!phonePattern.test(cleanPhone)) {
+    message.style.color = "red";
+    message.textContent =
+        "Telefon raqamini to'g'ri kiriting. Masalan: +998901234567";
+
+    return;
+}
     }
 
 
