@@ -1,0 +1,7 @@
+{% extends "hotel/base.html" %}
+{% block title %}Bron qilish | Grand Hotel{% endblock %}
+{% block content %}<section class="container form-wrap"><span class="eyebrow">ONLAYN XIZMAT</span><h1>Xonani bron qilish</h1><p class="text-muted">Ma’lumotlarni to‘ldiring. Bron administrator tasdig‘igacha kutilmoqda.</p>
+<form method="post" class="booking-panel">{% csrf_token %}
+{% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+<div class="row g-3">{% for field in form %}<div class="col-md-6"><label class="form-label">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}</div>{% endfor %}</div>
+<button class="btn btn-dark-green btn-lg w-100 mt-4">Bronni yuborish</button></form></section>{% endblock %}
