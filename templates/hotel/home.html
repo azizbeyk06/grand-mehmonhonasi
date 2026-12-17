@@ -1,0 +1,10 @@
+{% extends "hotel/base.html" %}
+{% block title %}Grand Hotel | Onlayn bron{% endblock %}
+{% block content %}
+<header class="hero"><div class="container"><span class="eyebrow">SAMARQAND · GRAND HOTEL</span><h1>Dam olishning yangi<br>darajasini kashf eting.</h1><p>O‘zingizga mos xonani tanlang va bir necha daqiqada onlayn bron qiling.</p><a class="btn btn-gold btn-lg" href="#rooms">Xonalarni ko‘rish</a></div></header>
+<section class="container py-5" id="rooms"><div class="section-head"><div><span class="eyebrow">BIZNING TAKLIFLAR</span><h2>Mehmonxona xonalari</h2></div><a href="{% url 'booking_create' %}" class="text-link">Bron qilish →</a></div>
+<div class="row g-4">{% for room in rooms %}<div class="col-md-6 col-lg-4"><article class="room-card h-100">
+{% if room.image_url %}<img src="{{ room.image_url }}" alt="{{ room.title }}" class="room-photo">{% else %}<div class="room-placeholder">GRAND HOTEL</div>{% endif %}
+<div class="p-4"><div class="d-flex justify-content-between align-items-center"><span class="room-type">{{ room.get_room_type_display }}</span><span class="capacity">{{ room.capacity }} kishi</span></div><h3>{{ room.title }}</h3><p class="text-muted">{{ room.description|default:"Qulay va zamonaviy xona." }}</p><div class="d-flex justify-content-between align-items-center"><strong class="price">{{ room.price_per_night|floatformat:0 }} so‘m <small>/ kecha</small></strong><a class="btn btn-dark-green" href="{% url 'booking_create' %}?room={{ room.pk }}">Tanlash</a></div></div></article></div>{% empty %}<div class="col-12"><div class="alert alert-warning">Hozircha xonalar kiritilmagan. Administrator paneliga kirib xonalarni qo‘shing.</div></div>{% endfor %}</div></section>
+<section class="about-band" id="about"><div class="container py-5"><span class="eyebrow">BIZ HAQIMIZDA</span><h2>Mehmoningiz emas,<br>qadrli mehmonimizsiz.</h2><p>Grand Hotel — qulaylik, osoyishtalik va e’tibor uyg‘unlashgan maskan.</p></div></section>
+{% endblock %}
